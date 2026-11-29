@@ -21,5 +21,10 @@ What is vector less RAG :
 https://www.youtube.com/shorts/Q3tzcDMDSpA
 
 
+what is sentence transformer library and why having all transformaer base model like board, gpt, T5 like all
+how open ai is also transformer base model
+
+
+
 
 
