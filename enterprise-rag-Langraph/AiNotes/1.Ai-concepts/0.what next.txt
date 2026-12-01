@@ -4,6 +4,8 @@ Interview questions
 2.Complete RAG vs Fine.pdf
     --> Basic questions and prepare answers for questions in this list
     -->check Production arcitecture 9. Enterprise Production Architecture
+    -->direct go to 46 page and imp questions
+    -->Take use cases from of Rag and implement it.
 3.100 + interview questions RAG.pdf
     --> better to go after after complete Rag....
 4.AI_Engineer_Roadmap_6 months
