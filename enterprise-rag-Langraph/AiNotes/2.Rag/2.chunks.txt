@@ -1,6 +1,6 @@
-Chunking is method which i used while working with LLM's, when you give
-large amount of documents or large sourc text. Then that is really hard
-to LLM to parse. So chunking is basically a method to devide those 
+While working with LLM's, when you give large amount of documents or 
+large source text. Then that is really hard to LLM to parse. 
+So chunking is basically a method to devide those 
 documents into small chunks or pieces so that the Retrieval can be
 done faster.
 And there are multiple ways which we can do chunking in. I particularly
@@ -16,16 +16,21 @@ that we do that, And definetly at the end do try some evaluaiton
 techniques so that you know wheather you are working right or not
 
 
-So. the performance of any RAG system depend on how you chunk documents
-Chunking means breaking a document into parts, creating embeddings, 
-storing them in a vectore DB, and then retrieve those chunks when 
-you need them.
+While working with LLM's, when you give large amount of documents or 
+large source text. Then that is really hard to LLM to parse. 
+So chunking is basically a method to devide those 
+documents into small chunks or pieces so that the Retrieval can be
+done faster.
+The performance of any RAG system depend on how we chunk documents
+after breaking a document into parts (Chunks) we create embeddings, 
+store them in a vectore DB, and then retrieve those chunks when 
+we need them.
 There are multiple way to chunk, first one is
 1. Fixed size chunking :
 ========================
 In this we basically say that each chunk will be fixed lets say 500 words
-So after every 500 words, you create a new chunk now  ther is the easiet
-to implement, but one issue arises the meaning generally split into 
+So after every 500 words, we create a new chunk now there is the easiet
+to implement, but one issue arises because the meaning generally split into 
 multiple chunks 
 
 2.Recursive Chunking :
