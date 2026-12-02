@@ -44,6 +44,27 @@ than the maximum chunk size, you arrive at a sentence and so on.
 This also easy to implement. This is used by default in many places.
 And it's also used by default in langgraph 
 
+
+Basically, the idea behind recursive chunking is that instead of splitting 
+the entire document at a fixed character count, we try to split it based on 
+the document's natural structure.
+
+For example, first, we try to split the document based on paragraphs. 
+If a paragraph is too large to fit within the defined chunk size, then we
+move to the next level and split it into sentences. If a sentence is still 
+too large, we try splitting it based on words. Finally, if necessary, we 
+split it character by character.
+
+So, we follow a hierarchy of separators, starting from larger structures like 
+paragraphs and gradually moving towards smaller units like sentences and words.
+
+we maintain an overlap between chunks.
+Chunk overlap is important because sometimes a sentence or an important piece 
+of information may be split between two chunks. If we don't maintain overlap, 
+the retriever might retrieve only one part of that information. By maintaining 
+some overlap, improve the chances of retrieving meaningful information.
+
+
 3.Semantic Chunking :
 ======================
 Third is semantic-based chunk, basically in this we create chunks based on 
@@ -55,6 +76,7 @@ where our meaning suddenly changes drastically.It's meanin that distance
 is increasing significantly. And then we start a new chunk from there.
 Now this is little bit complex to implement because we have to do more
 processing,so it's les useful.If we want more accuracy we can use this.
+
 
 4.overlapping chunking:
 =======================
