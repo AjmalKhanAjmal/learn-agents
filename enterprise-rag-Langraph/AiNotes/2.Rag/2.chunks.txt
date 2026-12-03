@@ -69,7 +69,17 @@ some overlap, improve the chances of retrieving meaningful information.
 ======================
 Third is semantic-based chunk, basically in this we create chunks based on 
 meaning. So this is a little more complex.
-What we do here is create embeddings of sentence. Then we look at where
+What we do here is create embeddings of sentence.And we find the the boundary
+where our meaning suddenly changes drastically.And then we start a new chunk from there.
+Now this is little bit complex to implement because we have to do more
+processing,so it's les useful.If we want more accuracy we can use this.
+
+
+
+
+ Third is semantic-based chunk, basically in this we create chunks based on 
+meaning. So this is a little more complex.
+What we do here is create embeddings of sentence.Then we look at where
 our meaning is changing based on the embedding. We calculate the distance
 of the embeddings in these sentences.And we find the the boundary
 where our meaning suddenly changes drastically.It's meanin that distance
