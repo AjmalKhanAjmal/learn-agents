@@ -1,0 +1,28 @@
+Vectore DB is different from normal database it has ability to perform
+semantic search (meaning based search) 
+Request : Jogging shoes 
+Answer : Nike LightWeight footwear (shoes == footwear)
+
+
+If we want to provide a context to a LLM model if it is a structure data
+or if data is available in database so we able to directly connect to 
+our sql db to llm models we able get a response but if our data in pdf,
+text files or images then we have to use concept of vector DB. because
+LLM cannot understandd alphabetical informantion for that reason we 
+convert text informantion into vectors in order to convert text informantion
+into vectors we need to use embedding models embedding medules are 
+provided from various providers like (from open ai gemini ai, cohere)
+from all of this providers provide embedding models (after chunking).
+ all of this vectors stored inside a database called as vector databse 
+
+For example we ask quesiton what is Gen Ai?
+So based on this question, the question is converted into embedding 
+and embeddings are converted into vectors and based the vector.
+And by using mathematical informantion like HSNW, Consine Similarity
+and IVF-PQ by using those mathematical equations it is able to 
+identify relavant informantion or relavent chunk and that relavnt chunk
+fed into llm model.
+If we are not selecting into right vector database we are unable to 
+provide a right informantion to our llm model, so selection of vector 
+database is essential in order to make sure we are provding right context 
+to llm
