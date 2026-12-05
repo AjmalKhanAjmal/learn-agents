@@ -1,0 +1,57 @@
+Video 8 :
+
+
+The following is the complete transcript of the conversation in the video:
+
+Question :
+--------------
+Can you make chatbot fast because our chatbot is very slow our customers are complaining that it is very slow so 
+I want to make it fast like just milliseconds
+
+milliseconds is difficult uh there's an external I'm not sure if you're hosting your own LLM if there's an 
+external API call that you're making then it depends also on that external system 
+
+
+So I know that document upload is not there which means chunking converting into vectors is not 
+taking a long time. What is happening is existing inference. 
+One is our system is taking time to fetch documents from the vector DB.
+The other is the LLM is taking a long time to give a response. 
+in if the LM is taking a long time it could be a streaming issue or it could be that we are we are just not using 
+the right parameters with the LM could you tell me which side is it and also are you using any kind of reranking or
+query rewriting anywhere we are not using query rewriting it's just we have one reanker and there is no LLM issue 
+as well uh that is the LM is fast okay so the only thing that could be taking a long time in my opinion usually 
+the culprit here is the vector DB So the search is slow. So uh you have a user query and it's taking a long time 
+to fetch the chunks from the vector database. Here most likely what has happened is the algorithm I'm not very sure 
+which one you're using. There is hierarchical navigable small world. Uh there is IVF.
+If these are not tuned right then finding the vectors takes a long time. This approximate neighbor search takes a 
+long time. The user query after being converted into an embedding takes time to actually find the nearest chunks. 
+So coming back to the original question, how large is this vector database?
+It's quite large. It is more than like we had a more than million documents actually initially.
+
+So if you have a million documents and each of those documents may be broken into five to let's say 10 chunks.
+
+So we have something like 10 million vectors that need to be searched for every single user query. Uh this is going 
+to take time whether we optimize also on ANN. So one of the things is we can work on this. But the second thing is 
+we want to probably run these algorithms in parallel.
+So the ANN algorithm should be running in parallel. Also I'm assuming that the user queries are being accepted in 
+parallel. But uh if this is taking time there is a way to do database connection pooling also.
+Maybe you want to cache some of these documents the most recent ones in your system. So for the cache you can use 
+radius uh which allows vector search. That will reduce the time to search for common user queries. Apart from this, 
+generally horizontally scaling the vector database is one thing you can do depending on what kind of user query 
+is coming or what kind of documents you have. You can split the database into multiple shards. Uh and so the 
+system can query the right shard, can route the query to the right shard depending on the kind of user query which 
+has come.
+
+So what if the document upload is taking time? What do you think? Where should we optimize that?
+Okay, so if it was the document upload, there's a few other things which are happening before this step. 
+uh the document upload needs some sort of chunking of the original document which is being uploaded by the user. 
+Then it has to be before chunking actually we have to passse the document. This is going to extract the data. 
+This could be slow. This could be one potential part where things are slow. It can also be a little inaccurate also 
+because a user document may not be passed the right way. We may not know the format beforehand. Um after which we go 
+for chunking. then each of these chunks is going to be converted into a vector embedding. This vector can now be stored
+ in the vector database. So one part of this is usually slow. Parsing I I don't know what library you're using. Uh 
+ chunking usually if there is a problem here. There's something called a semantic chunker which sounds great in theory 
+but doesn't really work in practice when you're looking at scale. 
+Most likely then the semantic chunker is the one which is taking time. The reason for that is because when you're 
+using a semantic chunker you are chunking the documents and then finding similarity scores between each chunk. And 
+this happens multiple times. So it is quite slow especially if you have lots and lots of documents.

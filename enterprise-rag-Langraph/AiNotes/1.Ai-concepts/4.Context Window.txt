@@ -37,3 +37,10 @@ Generally in llms one pattern was observed they focus more on the
 start of the and end of the query middl part of content it becomes little 
 bit "fuzzy.".So its important that whenever we having large complex to 
 give llm better to include the important bits either in start or at end
+
+video gaurav :
+-------------------
+Suppos we have query plan a trip to japan 
+Basically the agentic which we have built it contains llm + System prompt 
+and itcotains the tools description all of us that and user query.These 
+Are the currently in the context of llm 

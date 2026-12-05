@@ -1,0 +1,29 @@
+An agent is something which can perform actions And so the API calls
+that it makes is can be external system, or can be to ourr own internal
+system also, while llm cannot make API calls 
+
+An agent is something that we usually build as the engineers
+
+
+
+Take our agent Example
+"Let's say you have a user who says plan my trip itinary. I'm going 
+to some place for a vacation. This query reaches your system. So 
+we are a trip advisor system. What we can do is go and ask an LM to 
+make the plan for us. But there is a problem. The trip query can be 
+something as simple as I'm going to Austria. Please plan a trip
+ itinary. But I don't know about the user. I don't know who they are
+ , whether they're going with family, what are their flight 
+ preferences, what are the hotel preferences, various things that are
+  necessary. What would be ideal is if the LM could counter question 
+  the user asking them for a form to be filled with their details like
+   what flights are you looking for, what are the dates, all of this 
+   stuff. After this form has been filled, the LLM will go and make a
+    search. Let's say a flight system which tells me the prices. 
+    So this would be my query to the flight system and I would also
+     connect with let's say a hotel system which would tell me which
+      rooms are available and at what price. Once I have the relevant
+       context along with the prompt that's when the LM can actually 
+       make a decision as to how should I plan the itinary of this 
+       user which will be forwarded to our system and our system is 
+       going to give that as a response to the user."

@@ -1,0 +1,48 @@
+Video 5 
+
+1. RAG vs AI Agents – Interview Answer
+"Basically, the primary difference between RAG and AI Agents is how 
+they retrieve information and make decisions.
+
+When we talk about RAG, which stands for Retrieval-Augmented Generation,
+ what we mean is that whenever a user asks a question, we first 
+ retrieve relevant information from an external data source, usually 
+ a vector database.
+
+For example, we convert the user's query into an embedding and perform
+ a similarity search against the embeddings stored in the vector 
+ database. Based on the similarity, we retrieve the relevant chunks, 
+ pass them as context to the LLM, and the LLM generates an answer.
+
+So, in a typical RAG application, the retrieval flow is mostly 
+predefined. We already know where to retrieve the information from, 
+how to retrieve it, and what context to pass to the LLM.
+
+Now, when we talk about AI Agents, things are slightly different.
+
+An AI Agent doesn't just retrieve information and generate an answer.
+ It can actually make decisions about what action needs to be 
+ performed next.
+
+For example, imagine we are building a travel booking application 
+where a user wants to book a flight and a hotel.
+
+The agent might first search for available flights using a flight API.
+ Then it might check hotel availability using a hotel API. Based on 
+ the results, it can decide whether it needs to search another 
+ platform, compare prices, or ask the user for additional information.
+
+
+So, instead of following one predefined retrieval flow, the LLM acts
+ as a decision-maker. It decides which tool to call, when to call it,
+  and whether it has enough information to respond to the user.
+
+Another important difference is that agents can perform real-world 
+actions. For example, they can create a booking, cancel a reservation,
+ or update something in an external system through tool calls, subject
+  to the necessary user confirmation and permissions.
+
+So, I would say RAG is mainly focused on retrieving relevant knowledge
+ and generating answers, whereas AI Agents are focused on 
+ decision-making, using tools, and performing multiple actions to 
+ achieve a particular goal."

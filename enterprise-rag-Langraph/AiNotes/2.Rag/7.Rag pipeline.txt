@@ -1,0 +1,96 @@
+Video 6 :
+
+Tanisha we recently deployed an application which has around 100,000 users using it but as our company is scaling and 
+as the kind of queries are changing we are adding more and more document to our pipeline customer support pipeline.
+ So the question is how do we actually support these various types of documents and scaling up the document.
+
+So one solution can be a rag architecture which can be used so that you can uh chunk the larger documents. So let me 
+first draw the complete architecture and thsen I'll start explaining.
+
+
+So let's say here is your company docs. Now this is where most of your problems are getting solved because your 
+data was so huge that it was not getting fitted in the context window. So now what we are doing is we are chunking 
+that data. Chunking is basically PDF breaking the data that you have into smaller pieces so that it can fit in inside 
+a context window. So it can be 800 Characters the size of one chunk can be 800 can be 1,000.
+
+So whatever data that you have we are basically dividing the data into smaller pieces of chunk. 
+Now after the chunking what we are doing is we are converting it into embeddings. Embeddings are just basically
+numerical representation of the data.
+
+This is the offline process where I'm basically this is the data injection pipeline where I'm ingesting the your company
+ documents and all of that storing the embeddings in the vector D and when there is a user query uh online it 
+ basically gets converted into embeddings. We search for the relevant documents. We pass the relevant documents 
+ to the LM along with the user query and it just formats the response.
+
+Now there is a user query, right? And user query can be like how many leaves do I have, right? So the bot that you're
+making is for your internal company and the user asks that how many leaves do I have? Now what is happening when the
+they press enter? So that user query is getting converted into embeddings. 
+
+Now here one thing we have to focus is the embedding model which we are using for the chunk is the same embedding model.
+We have to use it here as right.So now after the user query is getting converted into embed it goes into the vector DB. 
+Now what is happening inside the vector DB is just a search right we are basically searching for the relevant documents
+which can answer to this particular user. It can be there are lot of search algorithms which takes place uh 
+inside a vector DB. There can be HNSW and all those things.
+
+So after this search is you can decide upon how many chunk you actually want right. So this K number is actually 
+empirically decided. It can be either five, it can be either 10. Generally people start with this number. 
+There is no fixed number which I can suggest right now. Uh before watching this complete process that how are you 
+making the chunks and all of that. It depends upon what is your use case and how is how are you building. 
+So we can decide upon K based 
+ on now after this top five chunks or top 10 chunks are extracted. Uh now this process might look very 
+similar to you because previously.
+
+
+Question :
+-----------------
+One problem though is that the data we have is not in a simple format. It's usually PDF and those
+PDFs have tables. So sometimes those tables can be currency conversion that this country has this currency
+conversion rate or it could be a policy that in place we do this more than 7 days have passed then we do something 
+else and in fact those tables can sometimes be images also in the PDF. So how can use that also extract that context 
+when answering queries.
+
+Answer : 
+------------
+Yeah. Sometimes just take a screenshot of a image and they post it. Sometimes there it can be related to scanned 
+scanned PDFs is closest. Yeah. Sometimes it's actually characters only like but somebody has taken a small screenshot 
+and pasted it.
+
+Okay. I so this is very closely related to how it happens in real time as well. Right. So the only change in 
+this whole architecture which you will have to focus more on is the data injection pipeline. I'm assuming the 
+tables can not be just you know simple row column table. It can also be a hierarchical one right where you have 
+multiple rows corresponding to a single row. It can also be some hierarchical table like okay yeah we normally 
+don't have that complex but luckily if you do it then good.
+
+yeah so it can be even of this complexity as well. So what we generally focus on more like if I'm using some 
+parsers like pi pdf or pi mu pd they generally don't handle tables that well right. So change some processes in 
+the data injection pipeline. One process can be introducing a layout detection algor sort of thing which basically 
+what it does is it checks the layout of the data that you have and based on that you will decide upon the parsing 
+technique. 
+So let's say this is your particular page and here you have some logo here you have the title here you 
+have table text and all of that. 
+What you do is basically the layout detection algorithm checks that okay this is the type this is a table and this
+ is a text right and you can basically you know design a parsing strategy based 
+on this particular type of page. So you can have one particular parser just for the text element you can have one 
+particular parser just for the table elements because a single parser might not be able to you know extract all 
+of these things very efficient. So this is one solution. There are more caveats that we can talk about if you want.
+
+
+
+
+Question :
+---------------------
+Why are you using a vector database? What why not we currently use postgrace? So is it similar?
+
+Answer :
+---------------
+No. So the reason why we are using a vector DB rather than you know traditional transactional database like SQL or 
+something like that. These are numeric values. We are going to compare two numeric values. So this is one reason why
+ we are using a vector DB.
+
+But a SQL database also has indexes, right? If numerical representations are to be compared, then you can take an
+ index and do some queries based on it.
+
+So when you're doing like index matching or when you're comparing two indexes in SQL, you can only do it in one
+ dimension, right? One two, right? But here it is actually multiple dimension. If I talk about a single chunk, it 
+ is getting converted into a 768 dimension vector, right? So or it can also go up to 81 92 dimensions, right? There
+  are multiple embedding models which can go up to some more dimensions, right?
