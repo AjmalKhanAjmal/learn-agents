@@ -12,8 +12,15 @@ Interview questions
     -->Road map
 
 
+    4 - 1 == 2k
+    2K for trael
+
+    5 days
+
+
+
 out side :
-10 genai questions.pdf basic and someadvance
+10 genai questions.pdf basic and some advance
 
 RAG_Latency_Optimization_Handbook.pdf better after basic
 
@@ -27,6 +34,61 @@ what is sentence transformer library and why having all transformaer base model 
 how open ai is also transformer base model
 
 
+Qestions with video :
+https://www.youtube.com/watch?v=K-mMOUwihUE
 
 
+1. Python Programming
+    1. Consider a JSON file containing multiple records with usernames and email addresses. Some records have empty email values. How would you replace those empty values with a default email address?
 
+2. Agentic AI & AI Operations
+    1. What are Ops Agents, and why do we need them?
+    2. Can you explain the technical implementation of an Ops Agent?
+    3. What are the key components involved in building an autonomous operations agent?
+
+3. RAG Architecture
+    1. Explain the RAG architecture you have implemented.
+    2. What chunking strategies have you used?
+    3. What are the different chunking strategies available?
+    4. Which embedding model have you used in your RAG implementation?
+    5. What happens if the business wants to change the embedding model tomorrow? Will the existing application continue working?
+    6. What retrieval strategy have you implemented?
+    7. Why would you choose hybrid search over vector search alone?
+
+4. Enterprise RAG — Security & Access Control
+    1. Consider an enterprise RAG chatbot containing 100 documents. A particular user has access to only 10 documents. How would you ensure that the chatbot generates answers using only those 10 authorized documents?
+
+    2. How would you implement document-level access control in Azure AI Search?
+
+5. Document Processing & Information Extraction
+    1. Suppose a business provides hundreds of documents in different formats and layouts, along with a predefined list of fields that need to be extracted and stored in Excel. How would you design the high-level architecture?
+
+    2. During document processing, would you pass the entire document directly to the LLM or use another approach?
+
+    3. How would you handle large documents that exceed the LLM context window?
+
+    4. What role does Azure AI Document Intelligence play in this architecture?
+
+6. GenAI Project Challenges
+1. What are some of the major challenges you have faced while developing Generative AI projects?
+
+2. How did you handle hallucinations and irrelevant document retrieval?
+
+3. How did you ensure safe execution of autonomous actions in your Agentic AI applications?
+
+4. How did you optimize LLM cost and latency?
+
+
+## **Key Topics to Prepare**
+
+1. Python fundamentals and JSON handling.
+2. RAG architecture and advanced RAG patterns.
+3. Chunking strategies and embedding models.
+4. Vector search vs. hybrid search.
+5. Azure AI Search and metadata filtering.
+6. Enterprise RAG security and authorization.
+7. Azure AI Document Intelligence.
+8. Structured output and information extraction.
+9. LangChain and LangGraph.
+10. Agentic AI and Ops Agents.
+11. LLMOps, evaluation, and observability.
