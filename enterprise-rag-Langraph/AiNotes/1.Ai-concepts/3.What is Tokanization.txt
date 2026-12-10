@@ -34,12 +34,25 @@ and it is performed by specialized algorithms.
 
 
 
-"Tokenization is nothing but breaking a sentence into smaller pieces.
+"Tokenization is nothing but breaking a sentence into smaller pieces called tokens.
 
-For example, when we type something in ChatGPT, it cannot directly work with our text as humans do.
+For example, when we type something in ChatGPT, the model cannot directly process our text in the same way humans understand 
+language.
 
-So, first it breaks our text into small pieces called tokens. Then each token is converted into a number called a token ID.
+So, first, it breaks our input text into smaller pieces called tokens.
 
-These numbers are given to the LLM, and the model uses them to understand the input and generate a response.
+Then, each token is converted into a numerical value called a token ID.
 
-This process is called tokenization."
+for every token having one token ID.
+
+After converting the tokens into token IDs, the model uses an embedding layer to convert those IDs into numerical vectors. 
+and the model uses them to understand the input and generate a response.
+
+So, this entire process of breaking text into tokens and converting them into token IDs is called tokenization."
+
+These vectors are then processed by the Transformer architecture, which uses attention mechanisms to understand relationships 
+between tokens and generate a response.
+
+
+
+

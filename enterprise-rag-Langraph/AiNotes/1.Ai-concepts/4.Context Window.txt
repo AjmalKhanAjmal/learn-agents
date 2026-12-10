@@ -42,5 +42,5 @@ video gaurav :
 -------------------
 Suppos we have query plan a trip to japan 
 Basically the agentic which we have built it contains llm + System prompt 
-and itcotains the tools description all of us that and user query.These 
+and it cotains the tools description all of us that and user query.These 
 Are the currently in the context of llm 
