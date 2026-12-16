@@ -18,3 +18,12 @@ That's why they are called Large Language Models. However, modern models have ev
 which can understand not only text but also images, audio and video.***
 
 
+
+***LLMs use probability distributions to predict the next token. First, the input text is tokenized, and token IDs are
+ converted into embeddings. These embeddings are processed through Transformer layers using attention and neural 
+ network operations.The final hidden representation is passed through an output layer, which generates logits for
+  all tokens in the vocabulary. Then Softmax converts these logits into a probability distribution.Based on this 
+  distribution, the model selects the next token using a decoding strategy such as greedy decoding or sampling. 
+  The selected token is added to the existing context, and the process repeats until the complete response is generated.
+Technically, this is called autoregressive next-token prediction, where the model estimates the conditional probability
+ of the next token given all previous tokens.
