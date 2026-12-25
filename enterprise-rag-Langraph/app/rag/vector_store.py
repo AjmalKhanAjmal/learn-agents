@@ -41,6 +41,7 @@ class PineconeVectorStoreService(BaseVectorStore):
             self.index = self.pc.Index(settings.PINECONE_INDEX)
             self.embeddings = embeddings
 
+# Passes the local embedding model object (not vectors) so PineconeVectorStore can convert text to 384-D vectors on upload/search
             self.vector_store = PineconeVectorStore(
                 embedding=self.embeddings,
                 index=self.index,

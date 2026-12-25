@@ -105,3 +105,224 @@ titled ***Attention Is All You Need***. This paper introduced the
 **Transformer architecture**, which is the backbone for modern LLMs 
 like *Gemini* and *DeepSeek*, relying entirely on this attention 
 mechanism to process information effectively.
+
+
+
+Detail Example : 
+=================
+
+Your notes have the **exact right intuition**! Here is every sentence of 
+your notes walked through with your **NovaTech** example (`"What is Novatech company"`).
+
+---
+
+### 1. *"When we pass input to LLM, it is converted into tokens. Every 
+token has one token ID."*
+With your input `"What is Novatech company"`:
+```text
+Text:      "What is Novatech company"
+Tokens:    ['[CLS]', 'what', 'is', 'nova', '##tech', 'company', '[SEP]']
+Token IDs: [  101,    2054,  2003,  6846,   15007,     2194,     102  ]
+```
+Each piece gets **one unique serial number (token ID)** from the model's 30,522-word 
+dictionary.
+
+---
+
+### 2. *"LLM does not know the meaning or relationship of plain numbers / token IDs."*
+**100% right!** Look at those IDs:
+- `company` = **`2194`**
+- `nova` = **`6846`**
+- `what` = **`2054`**
+
+Just because `2194` is mathematically close to `2054` (`what`) does **NOT** mean 
+`"company"` is related to `"what"`!
+And `"company"` (`2194`) is far from `"organization"` numerically, even though they 
+mean almost the same thing.
+
+Token IDs are like **phone numbers or roll numbers** — they uniquely identify a word, 
+**not** its meaning.
+
+---
+
+### 3. *"It knows the meaning when each token is converted into a vector."*
+Each token ID looks up a **list of 384 numbers** (a vector) instead of keeping a 
+single roll number:
+```text
+'what'    (2054)  → [384 numbers]
+'is'      (2003)  → [384 numbers]
+'nova'    (6846)  → [-0.0585, -0.6959, 0.6763, ... 384 numbers]
+'##tech'  (15007) → [384 numbers]
+'company' (2194)  → [384 numbers]
+```
+*(In a large LLM like GPT/Groq, the vector is even bigger — e.g. 4,096 numbers — same exact idea!)*
+
+---
+
+### 4. *"A vector has magnitude and direction — used to relate & correlate different tokens."*
+Exactly right! In your NovaTech example:
+- **Direction** = **what kind of meaning** the text has 
+(e.g., *"software company"*, *"machine learning"*, *"cooking"*).
+- **Magnitude (length)** = how big/strong the vector arrow is. *(For comparing meaning 
+fairly with cosine similarity, we trim length to `1.0` so we compare **only direction**.)*
+
+Now the model **can** relate words and sentences mathematically:
+- `"company"` and `"organization"` (found in your NovaTech PDF `chunk_0`!) end up pointing 
+in a **very similar direction**.
+- `"REST APIs"` and `"backend services"` (literally mentioned in your `chunk_0`!) also point 
+in a **similar direction** — even though their token IDs have zero connection!
+- `"What is Novatech company"` vs **`chunk_0`** (*Company Background*) → **close direction (`0.6066`)**!
+- `"What is Novatech company"` vs **`cake`** (*Baking*) → **unrelated direction (`-0.0138`)**!
+
+---
+
+### One small bonus line to add to your notes
+After converting each token into a vector, **self-attention (Transformer layers)** mixes context 
+from the surrounding tokens — so `"nova"` updates its vector because `"##tech"` and `"company"` 
+are right beside it:
+```text
+'nova' BEFORE attention: [-0.0585, -0.6959, 0.6763, ...]  (generic 'nova')
+'nova' AFTER attention:  [-0.5333,  0.0977, 0.8131, ...]  ('NovaTech' the company!)
+```
+
+---
+
+### Clean, polished version of your notes (if you want to save it)
+```text
+How LLMs Understand Input (NovaTech Example):
+1. Input text ("What is Novatech company") is split into tokens.
+   -> ['[CLS]', 'what', 'is', 'nova', '##tech', 'company', '[SEP]']
+2. Each token gets one unique ID (like a roll number).
+   -> [101, 2054, 2003, 6846, 15007, 2194, 102]
+3. Plain IDs have NO meaning or relationship (2194 "company" is not
+   closer in meaning to 2054 "what" just because the numbers are close).
+4. Each token ID is converted into a vector (list of numbers, e.g. 384
+   in all-MiniLM-L6-v2). A vector has magnitude (length) and direction.
+   - Similar meanings point in similar directions (e.g. "company" and
+     "organization", or "REST APIs" and "backend services").
+5. Transformer layers (self-attention) update each token's vector using
+   surrounding tokens so the model understands full context
+   (e.g. "nova" + "##tech" + "company" = NovaTech the company).
+```
+
+Your understanding in those notes is genuinely solid — that extra **#5 (self-attention)** completes the full picture!
+
+
+
+
+
+
+
+Cosine Similarity (NovaTech Example)
+====================================
+
+What is Cosine Similarity?
+--------------------------
+It measures how similar two vectors (meaning arrows) are by checking
+the angle between them. The score is always between -1 and +1:
+
+  +1.0  ->  0° angle   -> Same meaning / direction
+   0.0  -> 90° angle   -> Completely unrelated
+  -1.0  -> 180° angle  -> Opposite meaning
+
+Why use it?
+-----------
+It compares DIRECTION (topic/meaning), not text length or number size.
+So a short query ("What is Novatech company") can fairly match a long
+paragraph explaining NovaTech Solutions.
+
+Formula
+-------
+cosine(A, B) = (A[0]*B[0] + A[1]*B[1] + ... + A[383]*B[383])
+               ---------------------------------------------
+                         length(A) * length(B)
+
+- When vectors are normalized (trimmed to length = 1.0, which
+  all-MiniLM-L6-v2 does automatically), the bottom is 1 * 1 = 1.
+- So cosine(A, B) becomes just multiplying matching pairs and adding
+  them up (dot product).
+
+NovaTech Example (Model: all-MiniLM-L6-v2, 384 dimensions)
+----------------------------------------------------------
+Query: "What is Novatech company"
+  -> converted into 1 normalized vector of 384 numbers (length = 1.0)
+  -> q = [-0.0871, -0.0039, 0.0183, -0.0712, -0.0343, ... 384 total]
+
+Comparison with PDF chunks:
+
+1. chunk_0 ("Section 1: Company Background - NovaTech Solutions
+   was founded in 2021 as a software engineering company...")
+   - Angle:  ~52.7°
+   - Score:  0.6064  (Pinecone returned: 0.6066)
+   - Result: HIGH match -> Ranked #1
+
+2. chunk_14 ("Section 18: Machine Learning Model Training -
+   NovaTech's ML team trained a forecasting model...")
+   - Angle:  ~67.3°
+   - Score:  0.3860  (Pinecone returned: 0.3862)
+   - Result: MEDIUM match -> Ranked lower
+
+3. Unrelated ("Preheat the oven... bake a chocolate cake.")
+   - Angle:  ~91°
+   - Score: -0.0138
+   - Result: NO match -> Ignored
+
+Before vs After Normalization (quick reminder)
+----------------------------------------------
+- Before normalization: raw vector has its own length (q = 6.6357,
+  chunk_0 = 2.2694).
+    cosine = 9.1318 / (6.6357 * 2.2694) = 0.6064
+- After normalization: every vector is trimmed to length = 1.0
+  (same direction, same meaning!).
+    cosine = 0.6064 / (1.0 * 1.0) = 0.6064
+  Same score — faster and fair!
+
+Where Cosine Similarity is used in my project
+---------------------------------------------
+1. Pinecone (app/rag/vector_store.py)
+   - Compares query vector vs stored PDF CHUNK vectors.
+   - Returns top_k best matching chunks.
+
+2. Context Compressor (app/services/context_compressor.py)
+   - Uses np.dot(sentence_embeddings, query_embedding).
+   - Compares query vector vs individual SENTENCES inside those chunks
+     and keeps only sentences with score >= 0.40 to save LLM tokens.
+
+When NOT to rely on Cosine Similarity alone
+-------------------------------------------
+Exact IDs, error codes, or invoice numbers (e.g. "document_123").
+That is why this project uses Hybrid Retrieval:
+  Pinecone (cosine similarity = meaning) + OpenSearch BM25 (exact keywords).
+```
+
+
+Consine Calulation :
+=====================
+
+Fair point — **both** use the exact same math (cosine similarity), just **for two different jobs at two different steps**:
+
+```text
+Step 1: vector_store.py  ──►  WHO: Pinecone (on Pinecone's servers)
+                              JOB: Pick the top 3 best CHUNKS from the whole database
+                              MATH: cosine similarity (query vector vs chunk vectors)
+                                        │
+                                        ▼
+Step 2: bm25_store.py + result_fusion.py  (add OpenSearch keyword results & merge)
+                                        │
+                                        ▼
+Step 3: cross_encoder.py  (rerank the chunks)
+                                        │
+                                        ▼
+Step 4: context_compressor.py  ──►  WHO: Your Python code (np.dot, on your laptop)
+                                    JOB: Inside those chunks, keep only the best SENTENCES
+                                         (to save tokens before calling Groq)
+                                    MATH: cosine similarity (query vector vs sentence vectors)
+```
+
+### Why it happens in two places
+- **Pinecone** compares **query ↔ entire chunks** (because all your PDF chunks are stored inside Pinecone).
+- **Your Python code (`context_compressor.py`)** compares **query ↔ individual sentences** inside the 
+already-fetched chunks (because Pinecone doesn't store sentence-level vectors, only chunk-level vectors).
+
+Same formula — **Pinecone filters chunks**, **`context_compressor.py` filters sentences inside those chunks**.
+
