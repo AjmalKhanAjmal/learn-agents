@@ -1,17 +1,34 @@
- How llms understand input
- When we pass as input tp llm then it will converted into token
- for every token having one token ID.
- LLM does not know the meaning or relationship of any input Or tokens
- It knows the meaning when the entire token is converted into vectors
+How llms understand input
+When we pass as input tp llm then it will converted into token
+for every token having one token ID.
+LLM does not know the meaning or relationship of any input Or tokens
+It knows the meaning when the entire token is converted into vectors
 
- Vectors : We we read in maths that verctor is any quantity that has magnitude
- and some directions, so that same method of concept given to llm.
- Basically if we use plain numbers ther is no relation between numbers
- but we need some way to relate and to co relate differnt tokens with other
- so that there is some meaning in input to feed to the LLM 
- 
+Vectors : We we read in maths that verctor is any quantity that has magnitude
+and some directions, so that same method of concept given to llm.
+
+In LLMs, we use vectors to represent text in numerical format.
+
+For example, when we give a sentence to an embedding model, it converts that 
+sentence into an array of numbers. That array is called a vector embedding.
+
+we can also call vectors as vector embeddings
+Vectors individually is just format of storing data that we have 1D array.
+Embeddings actually capture the **meaning and relationships** of the data 
+
+
+So basically, we use vectors to find how similar two sentences are based on their meaning."
+Understand these three points
+1. Vector: An array of numbers.
+2. Embedding: Converting text into numbers in a way that captures its meaning and relationships.
+3. Vector similarity: Comparing two vectors to find how similar their meanings are.
+
+
+
+
+
+
 example : For cat we create one vector. vector nothing but 
- 
 
 *Vectors (25:33):** In the context of LLMs, a vector is a 
 one-dimensional array of numbers that represents the characteristics
@@ -47,21 +64,13 @@ allows Large Language Models (LLMs) to understand the **contextual
 meaning** of words based on their relationship to other words in a 
 sentence.
 
-### Why Attention Matters
+It helps understand the meaning of a word based on the surrounding words.
 
-Simply converting words into vector embeddings isn't enough 
-because words can have different meanings based on the context.   
-For example, in the sentences "I code in Python" and "A Python bit me," 
-the word "Python" refers to two entirely different things: 
-a **programming language** and a **snake**. The Attention Mechanism 
-helps the model determine which other words in the sentence provide 
-the necessary context to clarify the meaning.
+### Why Attention Matters
 
 Lets take two sentences two understand the atttention.Lets say 
 "I code in Python" and "A Python bit me,"
-I these two sentences pyton word to vectore embeddings convert inside
-and then feed to llm that is not going to br enogh to undersand the 
-meaning because pyhon has same speling and token also same in sentences
+I these two sentences pyhon has same speling and token also same in sentences
 but its context is entirey different In first sentence 
 a **programming language** and second is a **snake**. and there will 3 rd sesnence 
 like manty pyhton wich brtsh comedy group so for any token .

@@ -6,16 +6,12 @@ Interview questions
     -->check Production arcitecture 9. Enterprise Production Architecture
     -->direct go to 46 page and imp questions
     -->Take use cases from of Rag and implement it.
+    --> complete all 9 garav videos
 3.100 + interview questions RAG.pdf
     --> better to go after after complete Rag....
 4.AI_Engineer_Roadmap_6 months
     -->Road map
 
-
-    4 - 1 == 2k
-    2K for trael
-
-    5 days
 
 
 

@@ -1,7 +1,14 @@
-The next term is the Context Window (21:27), which acts like the RAM
-or working memory for a Large Language Model (LLM) during a specific
-conversation. Just as humans have a limited amount of information
-they can keep in mind during a single chat, 
+video gaurav :
+-------------------
+Context Window : 
+Suppos we have query plan a trip to japan 
+Basically the agentic which we have built it contains llm + System prompt 
+and it cotains the tools description all of us that and user query.These 
+Are the currently in the context of llm 
+
+which acts like the RAM or working memory for a Large Language Model (LLM)
+during a specific conversation. Just as humans have a limited amount of 
+information they can keep in mind during a single chat, 
 There is a perticular limit to track what exactly happned in the
 conversation. THis type of limit we call context window and these tracing
 happens in number of tokens
@@ -38,9 +45,3 @@ start of the and end of the query middl part of content it becomes little
 bit "fuzzy.".So its important that whenever we having large complex to 
 give llm better to include the important bits either in start or at end
 
-video gaurav :
--------------------
-Suppos we have query plan a trip to japan 
-Basically the agentic which we have built it contains llm + System prompt 
-and it cotains the tools description all of us that and user query.These 
-Are the currently in the context of llm 

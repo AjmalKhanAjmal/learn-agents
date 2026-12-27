@@ -41,7 +41,9 @@ humans understand language.
 
 So, first, it breaks our input text into smaller pieces called tokens.
 
-Then, each token is converted into a numerical value called a token ID.
+Then, each token is converted into a numer
+
+ical value called a token ID.
 
 for every token having one token ID.
 

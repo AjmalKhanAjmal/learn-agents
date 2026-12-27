@@ -9,9 +9,9 @@ to generate, translate, summarize
 -->Lets say suppose if ask capital of india it gives delhi
 ***Here llms are prediting the next word or the next term if we say in it techinically its predicting the next token***
 *** If ask capital of india ,LLm are predicts what should be the next word? so next its give peinted answer***
---> Here llm predict the next tokens by using lot of math.Maths help to llm what is the next word after a word? It calculates 
-the probability which one has high probability it will printed and which has lowest probability it will be printe after Delhi
-like apple' or 'mango'... So, in this LLMs works to generate a response for us."
+--> Here llm predict the next tokens by using lot of math.Maths help to llm what is the next word after a word? 
+It calculates the probability which one has high probability it will printed and which has lowest probability 
+it will be printe after Delhi like apple' or 'mango'... So, in this LLMs works to generate a response for us."
 
 ***Traditionally, LLMs are trained mainly on large amounts of textual data, such as books, articles and websites. 
 That's why they are called Large Language Models. However, modern models have evolved into multimodal models, 

@@ -1,6 +1,6 @@
 Even correct Information was exists in the database and vector search retrieving the correct doucments but not 
 in the right order.
-when most useful chunks not on the top, so llm receiveing weaker context first and leading to lower quality access
+when most useful chunks not on the top, so llm receiveing weaker context first and leading to lower quality response
 using reranking instead of sending retrived information directl to the llm. we first reorder them where actuall relevance 
 to the user question and the sending to the llm for response generation, this one change improves our customer response quality 
 by 30 to 40 percent  

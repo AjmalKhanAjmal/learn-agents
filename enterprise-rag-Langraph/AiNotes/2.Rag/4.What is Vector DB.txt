@@ -26,3 +26,27 @@ If we are not selecting into right vector database we are unable to
 provide a right informantion to our llm model, so selection of vector 
 database is essential in order to make sure we are provding right context 
 to llm
+
+
+
+
+
+
+
+Question :
+---------------------
+Why are you using a vector database? What why not we currently use postgrace? So is it similar?
+
+Answer :
+---------------
+No. So the reason why we are using a vector DB rather than you know traditional transactional database like SQL or 
+something like that. These are numeric values. We are going to compare two numeric values. So this is one reason why
+ we are using a vector DB.
+
+But a SQL database also has indexes, right? If numerical representations are to be compared, then you can take an
+ index and do some queries based on it.
+
+So when you're doing like index matching or when you're comparing two indexes in SQL, you can only do it in one
+ dimension, right? One two, right? But here it is actually multiple dimension. If I talk about a single chunk, it 
+ is getting converted into a 768 dimension vector, right? So or it can also go up to 81 92 dimensions, right? There
+  are multiple embedding models which can go up to some more dimensions, right?
