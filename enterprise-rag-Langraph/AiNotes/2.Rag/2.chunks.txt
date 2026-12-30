@@ -16,11 +16,14 @@ that we do that, And definetly at the end do try some evaluaiton
 techniques so that you know wheather you are working right or not
 
 
+start:
+Why we have to chunk the documents :
 While working with LLM's, when you give large amount of documents or 
 large source text. Then that is really hard to LLM to parse. 
 So chunking is basically a method to devide those 
 documents into small chunks or pieces so that the Retrieval can be
 done faster.
+
 The performance of any RAG system depend on how we chunk documents
 after breaking a document into parts (Chunks) we create embeddings, 
 store them in a vectore DB, and then retrieve those chunks when 
